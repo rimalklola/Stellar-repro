@@ -14,7 +14,8 @@ import (
 )
 
 type ProducerOutput struct {
-	Payload []byte `json:"Payload"`
+	AwsRequestID string `json:"AwsRequestID"`
+	Payload      []byte `json:"Payload"`
 }
 
 func BenchmarkingProducer(ctx context.Context, request events.APIGatewayProxyRequest) (events.APIGatewayProxyResponse, error) {
@@ -34,7 +35,10 @@ func BenchmarkingProducer(ctx context.Context, request events.APIGatewayProxyReq
 	<-executionTimer.C
 
 	// The APIGatewayProxyResponse.Body field needs to be a string, so we marshal the Payload into JSON
-	output, err := json.Marshal(ProducerOutput{Payload: []byte("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")})
+	output, err := json.Marshal(ProducerOutput{
+		Payload:      []byte("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"),
+		AwsRequestID: lc.AwsRequestID,
+	})
 	if err != nil {
 		return serverError(err)
 	}

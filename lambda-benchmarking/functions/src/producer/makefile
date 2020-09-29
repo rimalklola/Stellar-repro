@@ -6,7 +6,7 @@ download_aws_lambda_library:
 
 deploy_to_aws:
 	@mkdir -p $(DEPLOYMENTS_LOG_OUT)
-	@GOOS=linux go build -o ./producer-handler handler.go
+	@GOOS=linux go build -v -race -o ./producer-handler handler.go
 	@zip $(LAMBDA_FUNCTION_NAME).zip producer-handler
 	@/usr/local/bin/aws lambda create-function \
 		--function-name $(LAMBDA_FUNCTION_NAME) \

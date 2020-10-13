@@ -1,12 +1,12 @@
 #!/bin/bash
 NAME=benchmarking
-DIRECTORY_PATH=deployments
+DIRECTORY_PATH=../deployments
 LOG_PATH="$DIRECTORY_PATH/updated_$(date '+%F_%H:%M:%S').txt"
 
-GOOS=linux go build -v -race -o ./producer-handler handler.go
-rm $NAME.zip
-zip $NAME.zip producer-handler
-mkdir -p $DIRECTORY_PATH
+GOOS=linux go build -v -race -o producer-handler ../../producer/handler.go
+rm -f ${NAME}.zip
+zip ${NAME}.zip producer-handler
+mkdir -p ${DIRECTORY_PATH}
 
 for ((deployIndex = $1; deployIndex < $2; deployIndex++)); do
   echo "Updating lambda producer $NAME-$deployIndex with newest code"

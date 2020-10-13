@@ -1,15 +1,15 @@
 #!/bin/bash
 NAME=benchmarking
-REGION=eu-west-2
-DIRECTORY_PATH=deployments
+REGION=us-east-2
+DIRECTORY_PATH=../deployments
 LOG_PATH="$DIRECTORY_PATH/created_$(date '+%F_%H:%M:%S').txt"
 GATEWAYS_PATH="$DIRECTORY_PATH/gateways_$(date '+%F_%H:%M:%S').csv"
-CLONE_API=c7532e9ynk
-USAGE_PLAN_ID=af3hrd
+CLONE_API=i6lttb52fj
+USAGE_PLAN_ID=gdkx9z
 STAGE=prod
 
-GOOS=linux go build -v -race -o ./producer-handler handler.go
-rm ${NAME}.zip
+GOOS=linux go build -v -race -o producer-handler ../../producer/handler.go
+rm -f ${NAME}.zip
 zip ${NAME}.zip producer-handler
 mkdir -p ${DIRECTORY_PATH}
 
@@ -45,7 +45,7 @@ for ((deployIndex = $1; deployIndex < $2; deployIndex++)); do
 
   RESOURCEID=$(/usr/local/bin/aws apigateway get-resources \
     --rest-api-id "${APIID}" \
-    --query 'items[0].id' \
+    --query 'items[1].id' \
     --output text \
     --region ${REGION})
   echo "RESOURCEID of ${NAME}-API-${deployIndex} is ${RESOURCEID}"

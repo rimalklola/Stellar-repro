@@ -24,11 +24,11 @@ edit_local_env_vars:
 	@sudo gedit /etc/profile.d/benchmarking.sh
 
 workflows_edit:
-	@gedit ../../../.github/workflows/go.yml
+	@gedit ../../.github/workflows/go.yml
 
 replace_github_commit:
 	@echo "WARNING: This will latest remote commit with a new one having the newest changes, risks are involved."
-	@git add ../../../.
+	@git add ../../.
 	@git commit --no-edit --amend
 	@git push --force
 

@@ -3,9 +3,6 @@ This client tests the performance of
 AWS Lambda busy-spinning microVM functions by sending requests and benchmarking the
 latencies. 
 
-### Design
-![design](design/diagram.png)
-
 ### Parameters
 - `o` (default "latency-samples"): The directory path where latency samples should be written.
 - `c` (default "config.csv"): Configuration file specifying what experiments the client should run (details below).
@@ -34,6 +31,13 @@ Examples of valid experiment configurations you can find in folder `experiments`
 - `Provider` (default `aws`) String representing the provider to be benchmarked (`aws`, misc. hostname).
 - `Visualization` (default `cdf`) The type of visualization to create (`histogram`, `cdf`, `bar`, `all`, `none`).
 - `FunctionMemoryMB` (default `128`) How much memory should the benchmarked function use.
+
+
+### Design
+![design](design/diagram.png)
+
+### Flow Chart
+![design](design/flow-chart.png)
 
 ## tmux tips
 - To create a new session `tmux new -s cloudlab`

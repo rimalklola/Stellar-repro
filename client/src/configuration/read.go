@@ -34,7 +34,7 @@ var availableEndpoints map[string][]Endpoint
 
 //ReadInstructions will read any required files, such as experiment configurations and endpoint files.
 func ReadInstructions(endpointsDirectoryPath string, configPath string) Configuration {
-	supportedProviders := []string{"aws", "vHive"}
+	fileRequiredProviders := []string{"aws", "vHive"}
 
 	configFile := readFile(configPath)
 
@@ -44,7 +44,7 @@ func ReadInstructions(endpointsDirectoryPath string, configPath string) Configur
 	availableEndpoints = make(map[string][]Endpoint)
 	for index, subExperiment := range config.SubExperiments {
 		_, alreadyExtractedProvider := availableEndpoints[subExperiment.Provider]
-		if !stringInSlice(subExperiment.Provider, supportedProviders) {
+		if !isStringInSlice(subExperiment.Provider, fileRequiredProviders) {
 			config.SubExperiments[index].GatewayEndpoints = []string{subExperiment.Provider}
 		} else if !alreadyExtractedProvider {
 			endpointsFile := readFile(path.Join(endpointsDirectoryPath, subExperiment.Provider + ".json"))
@@ -80,7 +80,7 @@ func ReadInstructions(endpointsDirectoryPath string, configPath string) Configur
 	return config
 }
 
-func stringInSlice(a string, list []string) bool {
+func isStringInSlice(a string, list []string) bool {
 	for _, b := range list {
 		if b == a {
 			return true

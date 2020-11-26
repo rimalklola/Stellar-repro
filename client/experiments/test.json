@@ -1,5 +1,6 @@
 {
   "Sequential": false,
+  "Provider": "www.google.com",
   "SubExperiments": [
     {
       "Title": "test1",
@@ -16,7 +17,6 @@
       "DesiredServiceTimes": [
         "0ms"
       ],
-      "Provider": "www.google.com",
       "Visualization": "all"
     },
     {
@@ -30,7 +30,6 @@
       "DesiredServiceTimes": [
         "0ms"
       ],
-      "Provider": "www.google.com",
       "Visualization": "all"
     }
   ]

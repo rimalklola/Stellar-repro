@@ -28,7 +28,7 @@ import (
 	"strings"
 )
 
-func (amazon instance) ListFunctions(marker *string) []*lambda.FunctionConfiguration {
+func (instance awsSingleton) ListFunctions(marker *string) []*lambda.FunctionConfiguration {
 	log.Info("Querying Lambda functions...")
 	var queriedFunctions []*lambda.FunctionConfiguration
 
@@ -36,11 +36,11 @@ func (amazon instance) ListFunctions(marker *string) []*lambda.FunctionConfigura
 		Marker: marker,
 	}
 
-	result, err := amazon.lambdaSvc.ListFunctions(args)
+	result, err := instance.lambdaSvc.ListFunctions(args)
 	if err != nil {
 		if strings.Contains(err.Error(), "TooManyRequestsException") {
 			log.Warnf("Facing AWS rate-limiting error, retrying...")
-			return amazon.ListFunctions(nil)
+			return instance.ListFunctions(nil)
 		}
 
 		log.Fatalf("Cannot list Lambda functions: %s", err.Error())
@@ -53,7 +53,7 @@ func (amazon instance) ListFunctions(marker *string) []*lambda.FunctionConfigura
 
 	queriedFunctions = append(queriedFunctions, result.Functions...)
 	if (*result).NextMarker != nil {
-		queriedFunctions = append(queriedFunctions, amazon.ListFunctions((*result).NextMarker)...)
+		queriedFunctions = append(queriedFunctions, instance.ListFunctions((*result).NextMarker)...)
 	}
 
 	return queriedFunctions

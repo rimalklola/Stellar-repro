@@ -3,7 +3,7 @@
   "Provider": "aws",
   "SubExperiments": [
     {
-      "Title": "1gateway-24MBram",
+      "Title": "1gateway-24MB",
       "Bursts": 2,
       "BurstSizes": [
         2

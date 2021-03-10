@@ -4,12 +4,12 @@
   "SubExperiments": [
     {
       "Title": "2functions-IAT10s-0KBpayload",
-      "Bursts": 3000,
+      "Bursts": 3,
       "BurstSizes": [
         1
       ],
       "PayloadLengthBytes": 0,
-      "IATSeconds": 10,
+      "IATSeconds": 1,
       "PackageType": "Image",
       "DesiredServiceTimes": [
         "0ms"

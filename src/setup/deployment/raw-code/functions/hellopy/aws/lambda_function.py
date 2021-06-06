@@ -4,7 +4,7 @@ import json
 import os
 
 
-def handler(_, context):
+def lambda_handler(_, context):
     json_region = os.environ['AWS_REGION']
     return {
         "statusCode": 200,
@@ -14,6 +14,6 @@ def handler(_, context):
         "body": json.dumps({
             "Region ": json_region,
             "RequestID": context.aws_request_id,
-            "TimestampChain": '[0]',
+            "TimestampChain": ['0'],
         })
     }

@@ -1,0 +1,35 @@
+{
+  "Sequential": false,
+  "Provider": "aws",
+  "Runtime": "python3.11",
+  "SubExperiments": [
+    {
+      "Title": "smoke-x86",
+      "Function": "hellopy",
+      "Handler": "main.lambda_handler",
+      "PackageType": "Zip",
+      "PackagePattern": "main.py",
+      "Architecture": "x86_64",
+      "Bursts": 2,
+      "BurstSizes": [2],
+      "IATSeconds": 5,
+      "FunctionMemoryMB": 128,
+      "DesiredServiceTimes": ["0ms"],
+      "FunctionImageSizeMB": 24
+    },
+    {
+      "Title": "smoke-arm64",
+      "Function": "hellopy",
+      "Handler": "main.lambda_handler",
+      "PackageType": "Zip",
+      "PackagePattern": "main.py",
+      "Architecture": "arm64",
+      "Bursts": 2,
+      "BurstSizes": [2],
+      "IATSeconds": 5,
+      "FunctionMemoryMB": 128,
+      "DesiredServiceTimes": ["0ms"],
+      "FunctionImageSizeMB": 24
+    }
+  ]
+}

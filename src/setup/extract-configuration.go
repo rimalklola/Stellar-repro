@@ -65,6 +65,7 @@ type SubExperiment struct {
 	Runtime                 string   `json:"Runtime"`
 	SnapStartEnabled        bool     `json:"SnapStartEnabled"`
 	CPUBoostEnabled         bool     `json:"CPUBoostEnabled"`
+        Architecture            string   `json:"Architecture"`
 	PackagePattern          string   `json:"PackagePattern"`
 	// All of the below are computed after reading the configuration
 	BusySpinIncrements []int64 `json:"BusySpinIncrements"`

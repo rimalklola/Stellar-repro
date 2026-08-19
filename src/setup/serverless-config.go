@@ -47,6 +47,7 @@ type Function struct {
 	Events    []Event         `yaml:"events"`
 	Package   FunctionPackage `yaml:"package"`
 	SnapStart bool            `yaml:"snapStart,omitempty"`
+        Architecture string          `yaml:"architecture,omitempty"`
 }
 
 type FunctionPackage struct {
@@ -211,8 +212,11 @@ func (s *Serverless) AddFunctionConfigAWS(subex *SubExperiment, index int, rando
 		if subex.SnapStartEnabled { // Add SnapStart field only if it is enabled
 			f.SnapStart = true
 		}
+		if subex.Architecture != "" { // Set arm64 or x86_64; when unset, Lambda defaults to x86_64
+			f.Architecture = subex.Architecture
+		}
 		s.Functions[name] = f
-		subex.AddRoute(name)
+                subex.AddRoute(name)
 		// TODO: producer-consumer sub-function definition
 	}
 }

@@ -37,3 +37,4 @@ src/setup/deployment/raw-code/serverless/aws/artifacts
 *.pem
 credentials
 .aws/
+docs/wiki/AWS-Benchmarking.md

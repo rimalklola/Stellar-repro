@@ -1,0 +1,29 @@
+{
+  "Sequential": false,
+  "SubExperiments": [
+    {
+      "Title": "warm",
+      "Function": "hellopy",
+      "Handler": "main.lambda_handler",
+      "PackageType": "Zip",
+      "PackagePattern": "main.py",
+      "Bursts": 6,
+      "BurstSizes": [8],
+      "IATSeconds": 25,
+      "FunctionMemoryMB": 2048,
+      "DesiredServiceTimes": ["0ms"]
+    },
+    {
+      "Title": "cold",
+      "Function": "hellopy",
+      "Handler": "main.lambda_handler",
+      "PackageType": "Zip",
+      "PackagePattern": "main.py",
+      "Bursts": 6,
+      "BurstSizes": [8],
+      "IATSeconds": 600,
+      "FunctionMemoryMB": 2048,
+      "DesiredServiceTimes": ["0ms"]
+    }
+  ]
+}

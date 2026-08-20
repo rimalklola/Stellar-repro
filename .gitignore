@@ -38,3 +38,4 @@ src/setup/deployment/raw-code/serverless/aws/artifacts
 credentials
 .aws/
 docs/wiki/AWS-Benchmarking.md
+src/stellar

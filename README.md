@@ -9,8 +9,8 @@ introduced in:
 > with STeLLAR."* IISWC 2021.
 
 This fork does two things: (1) reproduces the paper's core warm/cold tail-latency
-finding on AWS Lambda in 2026, and (2) extends STeLLAR with a new capability —
-Lambda instruction-set architecture as a controlled variable — to test whether the
+finding on AWS Lambda in 2026, and (2) extends STeLLAR with a new capability which is
+Lambda instruction-set architecture as a controlled variable  to test whether the
 paper's 2021 characterization still holds on infrastructure that didn't exist when
 it was published.
 
@@ -18,13 +18,13 @@ it was published.
 
 STeLLAR's central finding is that cold starts, not language runtime choice, drive
 serverless tail latency. Since 2021, AWS has shipped platform features that
-specifically target cold-start cost — Graviton (arm64) Lambda and SnapStart chief
+specifically target cold-start cost  Graviton (arm64) Lambda and SnapStart chief
 among them. Neither could have been measured by the original paper. This project
 asks: **does the 2021 characterization decay as the platform evolves, and by how
 much?**
 
 This is framed deliberately as a **replication-across-platform-generation study**,
-not a claim of new mechanism — a recognized, valued contribution type in systems
+not a claim of new mechanism  a recognized, valued contribution type in systems
 research when described honestly as such.
 
 ## What's original here
